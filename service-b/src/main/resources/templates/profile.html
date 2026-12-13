@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개인 페이지 - 서비스 B</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: #1e293b;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(5, 150, 105, 0.12);
+            border-top: 6px solid #059669;
+            max-width: 560px;
+            width: 100%;
+            padding: 36px 32px;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #047857;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+        .auth-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+        h1 { font-size: 24px; color: #0f172a; margin-bottom: 6px; }
+        .subtitle { font-size: 14px; color: #64748b; margin-bottom: 24px; }
+        .info-list {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 13px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .label { color: #64748b; font-weight: 600; flex-shrink: 0; }
+        .value { color: #0f172a; font-weight: 500; text-align: right; word-break: break-all; }
+        .mono { font-family: Consolas, Monaco, monospace; font-size: 12px; color: #475569; }
+        .enc-on { color: #047857; font-weight: 700; }
+        .enc-off { color: #b45309; font-weight: 600; }
+        .actions { display: flex; flex-direction: column; gap: 10px; }
+        .btn-row { display: flex; gap: 10px; }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .btn-peer { background: #2563eb; color: #ffffff; }
+        .btn-peer:hover { background: #1d4ed8; }
+        .btn-outline { background: #ffffff; color: #334155; border: 1.5px solid #cbd5e1; }
+        .btn-outline:hover { background: #f8fafc; }
+        .btn-danger { background: #fee2e2; color: #b91c1c; }
+        .btn-danger:hover { background: #fecaca; }
+        .btn-row form { width: 100%; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="header">
+        <span class="badge">SERVICE B · PORT 8082</span>
+        <span class="auth-badge">인증 완료</span>
+    </div>
+
+    <h1>개인 페이지</h1>
+    <p class="subtitle">Keycloak OIDC 인증을 통해 전달받은 사용자 정보입니다.</p>
+
+    <div class="info-list">
+        <div class="info-row">
+            <span class="label">이름</span>
+            <span class="value" th:text="${name}">홍길동</span>
+        </div>
+        <div class="info-row">
+            <span class="label">이메일</span>
+            <span class="value" th:text="${email}">user@example.com</span>
+        </div>
+        <div class="info-row">
+            <span class="label">사용자 아이디</span>
+            <span class="value" th:text="${username}">hong</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Keycloak Sub ID</span>
+            <span class="value mono" th:text="${keycloakSub}">sub-id</span>
+        </div>
+        <div class="info-row">
+            <span class="label">ID Token 보호 방식</span>
+            <span class="value" th:classappend="${tokenEncrypted} ? 'enc-on' : 'enc-off'"
+                  th:text="${tokenProtection}">JWE 암호화 (ECDH-ES · P-256 + A256GCM)</span>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a class="btn btn-peer" href="http://localhost:8081/profile">← 서비스 A 개인 페이지로 이동 (SSO 확인)</a>
+        <div class="btn-row">
+            <a class="btn btn-outline" th:href="@{/}">서비스 B 홈으로</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-danger">로그아웃</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

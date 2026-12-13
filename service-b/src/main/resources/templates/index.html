@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서비스 B - Keycloak SSO</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: #1e293b;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(5, 150, 105, 0.12);
+            border-top: 6px solid #059669;
+            max-width: 480px;
+            width: 100%;
+            padding: 36px 32px;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #047857;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        h1 { font-size: 28px; margin-bottom: 10px; color: #0f172a; }
+        .subtitle { font-size: 15px; color: #475569; line-height: 1.6; margin-bottom: 28px; }
+        .status-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        .dot-on { background: #16a34a; }
+        .dot-off { background: #94a3b8; }
+        .actions { display: flex; flex-direction: column; gap: 10px; }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .btn-primary { background: #059669; color: #ffffff; }
+        .btn-primary:hover { background: #047857; }
+        .btn-danger { background: #f1f5f9; color: #dc2626; }
+        .btn-danger:hover { background: #fee2e2; }
+        .divider { margin: 22px 0 14px; border-top: 1px solid #e2e8f0; }
+        .peer-link { font-size: 13px; color: #64748b; }
+        .peer-link a { color: #2563eb; font-weight: 600; text-decoration: none; }
+        .peer-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <span class="badge">SERVICE B · PORT 8082</span>
+    <h1>웹 서비스 B</h1>
+    <p class="subtitle">Keycloak OIDC 기반 Single Sign-On 실습용<br>두 번째 웹 서비스입니다.</p>
+
+    <div class="status-box" th:if="${!authenticated}">
+        <span class="status-dot dot-off"></span>현재 <strong>비로그인</strong> 상태입니다.
+    </div>
+    <div class="status-box" th:if="${authenticated}">
+        <span class="status-dot dot-on"></span>
+        <strong th:text="${displayName}">사용자</strong>님으로 로그인되어 있습니다.
+    </div>
+
+    <div class="actions" th:if="${!authenticated}">
+        <a class="btn btn-primary" th:href="@{/oauth2/authorization/keycloak}">Keycloak으로 로그인</a>
+    </div>
+
+    <div class="actions" th:if="${authenticated}">
+        <a class="btn btn-primary" th:href="@{/profile}">개인 페이지 보기</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-danger">로그아웃 (SSO 종료)</button>
+        </form>
+    </div>
+
+    <div class="divider"></div>
+    <p class="peer-link">
+        다른 서비스 확인:
+        <a href="http://localhost:8081/">서비스 A 홈</a> ·
+        <a href="http://localhost:8081/profile">서비스 A 개인 페이지 (SSO 테스트)</a>
+    </p>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+server:
+  port: 8081
+  servlet:
+    session:
+      cookie:
+        # localhost에서 서비스 B와 세션 쿠키(JSESSIONID)가 충돌하지 않도록 별도 이름 지정
+        name: SERVICE_A_SESSION
+
+spring:
+  application:
+    name: service-a
+
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: ${KEYCLOAK_CLIENT_ID:service-a}
+            # Keycloak에서 Client authentication을 ON으로 설정했다면 발급된 Client Secret을 입력하세요.
+            # Client authentication을 OFF(Public Client)로 사용한다면 client-secret 대신
+            # client-authentication-method: none 을 사용하면 됩니다.
+            client-secret: Y0xDJUAflu6SIWQekQGLLLsGxJaDlLyP
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: openid, profile, email
+        provider:
+          keycloak:
+            issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/sso-realm}
